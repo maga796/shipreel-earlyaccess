@@ -1,69 +1,137 @@
-import Image from "next/image";
+import { ThemeToggle, WaitlistForm, VideoPreview } from "./ui";
 
+const perks = [
+  {
+    icon: "✦",
+    title: "First in line",
+    description: "Get in before the public launch, in the order you joined.",
+  },
+  {
+    icon: "◆",
+    title: "Founding price",
+    description: "Keep your early price for as long as you stay subscribed.",
+  },
+  {
+    icon: "✉",
+    title: "A direct line",
+    description:
+      "Tell us what to build next. Early members decide the roadmap.",
+  },
+];
+const questions = [
+  {
+    question: "When do invites go out?",
+    answer:
+      "In small groups over the coming weeks. We'll email you when it's your turn.",
+  },
+  {
+    question: "Is early access free?",
+    answer:
+      "No. Early members pay a discounted founding price, and failed videos are refunded.",
+  },
+  {
+    question: "What do I need to start?",
+    answer:
+      "Screenshots or a screen recording of your app or site, and a social account to post to.",
+  },
+  {
+    question: "Who is it for?",
+    answer:
+      "App builders, marketers and agencies who want more ad videos with less editing.",
+  },
+];
+function Logo() {
+  return (
+    <span className="logo">
+      <span className="logo-mark" aria-hidden="true" />
+      <span className="logo-text">Shipreelr</span>
+    </span>
+  );
+}
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <header className="navigation container">
+        <nav className="nav-pill" aria-label="Main navigation">
+          <a className="brand" href="#top" aria-label="Shipreelr home">
+            <Logo />
+          </a>
+          <a className="nav-link" href="#perks">
+            What you get
+          </a>
+          <a className="nav-link" href="#faq">
+            FAQ
+          </a>
+          <ThemeToggle />
+          <a className="button nav-join" href="#waitlist">
+            Join waitlist
+          </a>
+        </nav>
+      </header>
+      <main id="top" className="container">
+        <section className="hero" aria-labelledby="hero-heading">
+          <h1 id="hero-heading">
+            Be first to turn screen recordings into ads.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-copy">
+            Shipreelr makes the videos, posts them for you, and learns what
+            works. Join the waitlist for early access.
           </p>
+          <WaitlistForm />
+        </section>
+        <div className="video-row" aria-label="Example ad previews">
+          <VideoPreview source="success" label="Success ad preview" />
+          <VideoPreview source="timelapse" label="Timelapse ad preview" />
+          <VideoPreview source="shop" label="Shop ad preview" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <section id="perks" className="perks" aria-labelledby="perks-heading">
+          <h2 id="perks-heading">What early members get.</h2>
+          <p className="section-copy">
+            Spots open in small groups, in the order people join.
+          </p>
+          <div className="perks-grid">
+            {perks.map((perk) => (
+              <article className="perk-card card" key={perk.title}>
+                <span className="perk-icon" aria-hidden="true">
+                  {perk.icon}
+                </span>
+                <h3>{perk.title}</h3>
+                <p>{perk.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section id="faq" className="faq" aria-labelledby="faq-heading">
+          <div className="faq-intro">
+            <h2 id="faq-heading">Questions, answered.</h2>
+            <p>Early access details may change before launch.</p>
+          </div>
+          <div>
+            {questions.map((item) => (
+              <details className="faq-item card" key={item.question}>
+                <summary>
+                  {item.question}
+                  <span className="faq-plus" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
-    </div>
+      <footer className="footer container">
+        <div className="footer-inner">
+          <div className="footer-row">
+            <Logo />
+            <small>© 2026 Shipreelr</small>
+          </div>
+          <div className="wordmark" aria-hidden="true">
+            Shipreelr
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }
