@@ -141,8 +141,7 @@ button:disabled {
   height: 22px;
   flex: none;
   display: block;
-  border-radius: 7px;
-  background: var(--ink);
+  object-fit: contain;
 }
 .nav-link {
   font-size: 14px;

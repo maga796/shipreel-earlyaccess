@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ThemeToggle, WaitlistForm, VideoPreview } from "./ui";
 
 const perks = [
@@ -43,7 +44,14 @@ const questions = [
 function Logo() {
   return (
     <span className="logo">
-      <span className="logo-mark" aria-hidden="true" />
+      <Image
+        className="logo-mark"
+        src="/shipreelr-logo.svg"
+        alt=""
+        width={22}
+        height={22}
+        unoptimized
+      />
       <span className="logo-text">Shipreelr</span>
     </span>
   );
