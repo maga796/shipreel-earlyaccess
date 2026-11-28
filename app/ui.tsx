@@ -156,6 +156,59 @@ export function WaitlistForm() {
     </div>
   );
 }
+const DEMO_VIDEOS = [
+  { source: "success", label: "Success ad preview" },
+  { source: "timelapse", label: "Timelapse ad preview" },
+  { source: "shop", label: "Shop ad preview" },
+] as const;
+
+export function VideoGallery() {
+  const [paused, setPaused] = useState<boolean>(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+    const observer = new IntersectionObserver((entries) => {
+      gallery.dataset.visible = String(entries[0].isIntersecting);
+    });
+    observer.observe(gallery);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      className="video-row"
+      aria-label="Example ad previews"
+      ref={galleryRef}
+      data-paused={paused}
+    >
+      <div className="video-window">
+        <div className="video-track">
+          <div className="video-group">
+            {DEMO_VIDEOS.map((video) => (
+              <VideoPreview key={video.source} source={video.source} label={video.label} />
+            ))}
+          </div>
+          <div className="video-group video-repeat" aria-hidden="true">
+            {DEMO_VIDEOS.map((video) => (
+              <VideoPreview key={video.source} source={video.source} label={video.label} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <button
+        className="gallery-pause"
+        type="button"
+        aria-pressed={paused}
+        onClick={() => setPaused(!paused)}
+      >
+        {paused ? "Resume movement" : "Pause movement"}
+      </button>
+    </div>
+  );
+}
+
 export function VideoPreview({
   source,
   label,

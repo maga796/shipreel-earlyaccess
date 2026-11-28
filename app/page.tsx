@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ThemeToggle, WaitlistForm, VideoPreview } from "./ui";
+import { ThemeToggle, WaitlistForm, VideoGallery } from "./ui";
 
 const perks = [
   {
@@ -87,11 +87,7 @@ export default function Home() {
           </p>
           <WaitlistForm />
         </section>
-        <div className="video-row" aria-label="Example ad previews">
-          <VideoPreview source="success" label="Success ad preview" />
-          <VideoPreview source="timelapse" label="Timelapse ad preview" />
-          <VideoPreview source="shop" label="Shop ad preview" />
-        </div>
+        <VideoGallery />
         <section id="perks" className="perks" aria-labelledby="perks-heading">
           <h2 id="perks-heading">What early members get.</h2>
           <p className="section-copy">
@@ -134,6 +130,10 @@ export default function Home() {
           <div className="footer-row">
             <Logo />
             <small>© 2026 Shipreelr</small>
+          </div>
+          <div className="footer-theme">
+            <span>Appearance</span>
+            <ThemeToggle />
           </div>
           <div className="wordmark" aria-hidden="true">
             Shipreelr

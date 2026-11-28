@@ -284,6 +284,15 @@ h1 {
   overflow: hidden;
   background: #111;
 }
+.video-group {
+  display: flex;
+  gap: 16px;
+}
+.video-repeat,
+.gallery-pause,
+.footer-theme {
+  display: none;
+}
 .video-tile video {
   width: 100%;
   height: 100%;
@@ -484,6 +493,9 @@ h1 {
     flex-direction: column;
     align-items: center;
   }
+  .video-group {
+    flex-direction: column;
+  }
   .perks-grid,
   .faq {
     grid-template-columns: 1fr;
@@ -498,7 +510,65 @@ h1 {
     gap: min(20px, 3vw);
   }
 }
+@media (width < 640px) {
+  .nav-pill > .theme-toggle {
+    display: none;
+  }
+  .footer-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    color: var(--mut);
+    font-size: 14px;
+  }
+  .video-row {
+    display: block;
+  }
+  .video-window {
+    overflow: hidden;
+  }
+  .video-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    animation: video-drift 24s linear infinite;
+  }
+  .video-group {
+    flex-direction: row;
+    flex: none;
+  }
+  .video-repeat {
+    display: flex;
+  }
+  .video-row[data-paused="true"] .video-track,
+  .video-row[data-visible="false"] .video-track {
+    animation-play-state: paused;
+  }
+  .gallery-pause {
+    display: block;
+    margin: 16px auto 0;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--mut);
+    font-size: 13px;
+  }
+}
+@keyframes video-drift {
+  to {
+    transform: translateX(calc(-50% - 8px));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .video-window {
+    overflow-x: auto;
+  }
+  .video-repeat,
+  .gallery-pause {
+    display: none;
+  }
   *,
   *::before,
   *::after {
